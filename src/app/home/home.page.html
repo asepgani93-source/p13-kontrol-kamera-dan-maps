@@ -1,0 +1,131 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="location-outline" slot="start"></ion-icon>
+      GeoPatrol AI
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleMapType()" fill="clear" color="light">
+        <ion-icon [name]="mapType === 'satellite' ? 'map-outline' : 'satellite-outline'"></ion-icon>
+      </ion-button>
+      <ion-button (click)="refreshLocation()" fill="clear" color="light">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Google Maps Container -->
+  <div #mapContainer id="map"></div>
+
+  <!-- Status Card -->
+  <ion-card class="status-card" [class.within-range]="isWithinRange" [class.out-of-range]="!isWithinRange">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon [name]="isWithinRange ? 'checkmark-circle' : 'warning'" 
+                  [color]="isWithinRange ? 'success' : 'danger'">
+        </ion-icon>
+        Status Patroli
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Koordinat -->
+      <div class="info-row">
+        <ion-icon name="navigate-circle-outline" color="primary"></ion-icon>
+        <div class="info-content">
+          <span class="label">Koordinat GPS</span>
+          <span class="value">{{ latitude | number:'1.6-6' }}, {{ longitude | number:'1.6-6' }}</span>
+        </div>
+      </div>
+
+      <!-- Jarak -->
+      <div class="info-row">
+        <ion-icon name="radio-button-on" [color]="isWithinRange ? 'success' : 'danger'"></ion-icon>
+        <div class="info-content">
+          <span class="label">Jarak dari {{ targetLocation.name }}</span>
+          <span class="value" [class]="isWithinRange ? 'text-success' : 'text-danger'">
+            {{ distance | number:'1.0-0' }} meter
+            <ion-badge [color]="isWithinRange ? 'success' : 'danger'" class="range-badge">
+              {{ isWithinRange ? 'Dalam Radius' : 'Luar Radius' }}
+            </ion-badge>
+          </span>
+        </div>
+      </div>
+
+      <!-- Barcode Result -->
+      <div class="info-row" *ngIf="barcodeResult !== '-'">
+        <ion-icon name="barcode-outline" color="tertiary"></ion-icon>
+        <div class="info-content">
+          <span class="label">Lokasi (Barcode)</span>
+          <span class="value barcode-value">{{ barcodeResult }}</span>
+        </div>
+      </div>
+
+      <!-- Captured Image -->
+      <div class="image-container" *ngIf="capturedImage">
+        <img [src]="capturedImage" alt="Bukti Patroli" />
+        <ion-chip color="success" class="photo-badge">
+          <ion-icon name="camera"></ion-icon>
+          <ion-label>Bukti Tersimpan</ion-label>
+        </ion-chip>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Info Card -->
+  <ion-card class="info-card">
+    <ion-card-content>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="dot blue"></span>
+          <span>Posisi Anda</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot red"></span>
+          <span>{{ targetLocation.name }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="circle"></span>
+          <span>Radius {{ validationRadius }}m</span>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Spacer for FAB -->
+  <div class="fab-spacer"></div>
+</ion-content>
+
+<!-- Floating Action Button -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button color="primary" (click)="mulaiPatroli()" [disabled]="!isWithinRange">
+    <ion-icon name="scan-circle-outline"></ion-icon>
+  </ion-fab-button>
+  <ion-fab-list side="top">
+    <ion-fab-button color="secondary" (click)="refreshLocation()">
+      <ion-icon name="refresh"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-button color="tertiary" (click)="toggleMapType()">
+      <ion-icon [name]="mapType === 'satellite' ? 'map' : 'satellite'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab-list>
+</ion-fab>
+
+<!-- Bottom Navigation -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-tabs>
+      <ion-tab-bar slot="bottom">
+        <ion-tab-button tab="home" selected>
+          <ion-icon name="map"></ion-icon>
+          <ion-label>Patroli</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="laporan" routerLink="/laporan">
+          <ion-icon name="document-text"></ion-icon>
+          <ion-label>Laporan</ion-label>
+        </ion-tab-button>
+      </ion-tab-bar>
+    </ion-tabs>
+  </ion-toolbar>
+</ion-footer>

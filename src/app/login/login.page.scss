@@ -1,0 +1,171 @@
+// Login Page Styles
+
+.login-content {
+  --background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+}
+
+// Logo Section
+.logo-section {
+  text-align: center;
+  margin-bottom: 32px;
+  color: white;
+
+  .logo-circle {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    ion-icon {
+      font-size: 50px;
+    }
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+// Login Card
+.login-card {
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  margin: 0;
+
+  ion-card-header {
+    text-align: center;
+    padding-bottom: 8px;
+
+    ion-card-title {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    ion-card-subtitle {
+      font-size: 14px;
+    }
+  }
+}
+
+// Input Items
+.input-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 8px;
+
+  ion-icon {
+    margin-right: 8px;
+  }
+
+  ion-label {
+    font-size: 14px;
+  }
+}
+
+// Visibility Button
+.visibility-btn {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  margin: 0;
+  height: auto;
+
+  ion-icon {
+    font-size: 20px;
+    color: var(--ion-color-medium);
+  }
+}
+
+// Remember Me
+.remember-item {
+  --padding-start: 0;
+  margin: 16px 0;
+
+  ion-checkbox {
+    margin-right: 8px;
+  }
+
+  ion-label {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+  }
+}
+
+// Login Button
+.login-button {
+  --border-radius: 12px;
+  height: 52px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+// Demo Section
+.demo-section {
+  margin-top: 24px;
+  text-align: center;
+
+  small {
+    display: block;
+    margin-bottom: 12px;
+  }
+}
+
+.demo-accounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  ion-chip {
+    font-size: 12px;
+  }
+}
+
+// Footer
+.login-footer {
+  text-align: center;
+  margin-top: 32px;
+  color: rgba(255, 255, 255, 0.7);
+
+  p {
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+// Dark mode adjustments
+@media (prefers-color-scheme: dark) {
+  .login-card {
+    background: rgba(30, 30, 30, 0.95);
+  }
+}
+
+// Responsive
+@media (min-width: 768px) {
+  .login-card {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}

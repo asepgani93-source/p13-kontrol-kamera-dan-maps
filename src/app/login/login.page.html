@@ -1,0 +1,96 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="login-container">
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <div class="logo-circle">
+        <ion-icon name="location" color="light"></ion-icon>
+      </div>
+      <h1>GeoPatrol AI</h1>
+      <p>Sistem Absensi Lapangan Berbasis Lokasi</p>
+    </div>
+
+    <!-- Login Form -->
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title>Masuk</ion-card-title>
+        <ion-card-subtitle>Silakan login untuk melanjutkan</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+          <!-- Username -->
+          <ion-item class="input-item">
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-label position="floating">Username</ion-label>
+            <ion-input 
+              formControlName="username" 
+              type="text"
+              autocomplete="username">
+            </ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+            <small>Username minimal 3 karakter</small>
+          </ion-text>
+
+          <!-- Password -->
+          <ion-item class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-label position="floating">Password</ion-label>
+            <ion-input 
+              formControlName="password" 
+              [type]="isPasswordVisible ? 'text' : 'password'"
+              autocomplete="current-password">
+            </ion-input>
+            <ion-button 
+              slot="end" 
+              fill="clear" 
+              (click)="togglePasswordVisibility()"
+              class="visibility-btn">
+              <ion-icon [name]="isPasswordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <ion-text color="danger" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <small>Password minimal 6 karakter</small>
+          </ion-text>
+
+          <!-- Remember Me -->
+          <ion-item lines="none" class="remember-item">
+            <ion-checkbox slot="start" formControlName="rememberMe"></ion-checkbox>
+            <ion-label>Ingat saya</ion-label>
+          </ion-item>
+
+          <!-- Login Button -->
+          <ion-button 
+            expand="block" 
+            color="primary"
+            type="submit"
+            [disabled]="loginForm.invalid"
+            class="login-button">
+            <ion-icon name="log-in-outline" slot="start"></ion-icon>
+            Masuk
+          </ion-button>
+        </form>
+
+        <!-- Demo Accounts -->
+        <div class="demo-section">
+          <ion-text color="medium">
+            <small>Akun Demo:</small>
+          </ion-text>
+          <div class="demo-accounts">
+            <ion-chip color="primary" outline>
+              <ion-label>kurir1 / password123</ion-label>
+            </ion-chip>
+            <ion-chip color="secondary" outline>
+              <ion-label>admin / admin123</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Footer -->
+    <div class="login-footer">
+      <p>© 2024 GeoPatrol AI - Pemrograman Bergerak</p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoPatrol AI - Dokumentasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #3880ff, #3171e0);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #3880ff;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .card h3 {
+            color: #555;
+            margin: 20px 0 10px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2dd36f;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #3880ff;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .step h4 {
+            color: #3880ff;
+            margin-bottom: 10px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc409;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #2dd36f;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #3880ff;
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge-primary {
+            background: #3880ff;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #2dd36f;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #ffc409;
+            color: #333;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 30px;
+        }
+        
+        .screenshot-placeholder {
+            background: #e0e0e0;
+            border: 2px dashed #aaa;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GeoPatrol AI</h1>
+        <p>Sistem Absensi Lapangan Berbasis Lokasi & AI</p>
+        <p><small>Pemrograman Bergerak (Ionic) - Rosidin, S.Kom., M.Kom.</small></p>
+    </header>
+
+    <div class="container">
+        <!-- Overview -->
+        <div class="card">
+            <h2>📋 Overview</h2>
+            <p>GeoPatrol AI adalah aplikasi mobile untuk sistem absensi lapangan yang mengintegrasikan teknologi:</p>
+            <ul class="feature-list">
+                <li><strong>Google Maps SDK</strong> - Peta native dengan tampilan satelit</li>
+                <li><strong>GPS Geolocation</strong> - Pelacakan lokasi real-time</li>
+                <li><strong>Camera API</strong> - Pengambilan foto bukti</li>
+                <li><strong>Google ML Kit</strong> - Barcode scanning</li>
+            </ul>
+        </div>
+
+        <!-- Tugas Individu -->
+        <div class="card">
+            <h2>👤 Tugas Individu</h2>
+            
+            <h3>Modifikasi yang Dilakukan:</h3>
+            
+            <div class="step">
+                <h4>1. Satellite View</h4>
+                <p>Peta diubah menjadi tampilan satelit dengan konfigurasi:</p>
+                <pre><code>mapTypeId: 'satellite'</code></pre>
+                <p>Tombol toggle tersedia untuk beralih antara satelit dan normal.</p>
+            </div>
+            
+            <div class="step">
+                <h4>2. Validasi Jarak 100 Meter</h4>
+                <p>Logika validasi menggunakan formula Haversine:</p>
+                <pre><code>calculateDistance() {
+  const R = 6371e3; // Radius bumi dalam meter
+  const distance = R * c; // Hasil dalam meter
+  
+  if (distance > 100) {
+    // Tampilkan alert
+    "Anda berada di luar jangkauan patroli!"
+  }
+}</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>3. Fitur Utama Halaman Patroli</h4>
+                <ul class="feature-list">
+                    <li>Marker posisi pengguna (biru)</li>
+                    <li>Marker target lokasi (merah)</li>
+                    <li>Lingkaran radius 100m</li>
+                    <li>Info window untuk detail lokasi</li>
+                    <li>Auto-check jarak saat inisialisasi</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tugas Kelompok -->
+        <div class="card">
+            <h2>👥 Tugas Kelompok - Aplikasi Pelaporan</h2>
+            
+            <h3>Skenario: Kurir Pengiriman Paket</h3>
+            <p>Aplikasi untuk mencatat pengiriman paket dengan bukti lokasi dan foto.</p>
+            
+            <h3>Fitur MVP (Minimum Viable Product):</h3>
+            <table>
+                <tr>
+                    <th>Fitur</th>
+                    <th>Status</th>
+                    <th>Keterangan</th>
+                </tr>
+                <tr>
+                    <td>Autentikasi</td>
+                    <td><span class="badge badge-success">✓</span></td>
+                    <td>Login dengan username/password</td>
+                </tr>
+                <tr>
+                    <td>Geo-Tagging</td>
+                    <td><span class="badge badge-success">✓</span></td>
+                    <td>Otomatis ambil koordinat GPS</td>
+                </tr>
+                <tr>
+                    <td>Bukti Visual</td>
+                    <td><span class="badge badge-success">✓</span></td>
+                    <td>Foto dari kamera (bukan galeri)</td>
+                </tr>
+                <tr>
+                    <td>Visualisasi Peta</td>
+                    <td><span class="badge badge-success">✓</span></td>
+                    <td>Google Maps dengan marker</td>
+                </tr>
+                <tr>
+                    <td>Penyimpanan</td>
+                    <td><span class="badge badge-success">✓</span></td>
+                    <td>Capacitor Preferences (lokal)</td>
+                </tr>
+            </table>
+            
+            <h3>Data yang Disimpan:</h3>
+            <pre><code>{
+  id: string,
+  namaKurir: string,
+  noResi: string,
+  fotoPaket: string,
+  latitude: number,
+  longitude: number,
+  alamat: string,
+  status: "Terkirim" | "Diterima" | "Gagal" | "Pending",
+  timestamp: string,
+  catatan?: string
+}</code></pre>
+        </div>
+
+        <!-- Instalasi -->
+        <div class="card">
+            <h2>🚀 Panduan Instalasi</h2>
+            
+            <div class="step">
+                <h4>Step 1: Install Dependencies</h4>
+                <pre><code>cd geo-patrol
+npm install</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>Step 2: Install Capacitor Plugins</h4>
+                <pre><code>npm install @capacitor/camera
+npm install @capacitor/geolocation
+npm install @capacitor/google-maps
+npm install @capacitor-mlkit/barcode-scanning
+npm install @capacitor/preferences</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>Step 3: Setup Google Maps API Key</h4>
+                <p>Edit file berikut dan ganti <code>YOUR_GOOGLE_MAPS_API_KEY</code>:</p>
+                <ul>
+                    <li><code>src/index.html</code></li>
+                    <li><code>capacitor.config.ts</code></li>
+                    <li><code>android/app/src/main/AndroidManifest.xml</code></li>
+                    <li><code>src/environments/environment.ts</code></li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h4>Step 4: Build dan Sync</h4>
+                <pre><code>npm run build
+npx cap sync android</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>Step 5: Run di Android</h4>
+                <pre><code>npx cap open android
+# Atau
+npx cap run android</code></pre>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Penting:</strong> WAJIB di-test di device Android fisik karena Google Maps Native dan ML Kit memerlukan hardware asli.
+            </div>
+        </div>
+
+        <!-- Konfigurasi -->
+        <div class="card">
+            <h2>⚙️ Konfigurasi Target Lokasi</h2>
+            <p>Ubah koordinat target (kampus) di file <code>src/environments/environment.ts</code>:</p>
+            <pre><code>export const environment = {
+  targetLocation: {
+    lat: -6.914744,   // Latitude target
+    lng: 107.609810,  // Longitude target
+    name: 'Kampus Utama'
+  },
+  validationRadius: 100  // Radius dalam meter
+};</code></pre>
+        </div>
+
+        <!-- Demo Accounts -->
+        <div class="card">
+            <h2>👤 Demo Accounts</h2>
+            <table>
+                <tr>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Role</th>
+                </tr>
+                <tr>
+                    <td><code>kurir1</code></td>
+                    <td><code>password123</code></td>
+                    <td>Kurir</td>
+                </tr>
+                <tr>
+                    <td><code>kurir2</code></td>
+                    <td><code>password123</code></td>
+                    <td>Kurir</td>
+                </tr>
+                <tr>
+                    <td><code>admin</code></td>
+                    <td><code>admin123</code></td>
+                    <td>Administrator</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="card">
+            <h2>🔧 Troubleshooting</h2>
+            
+            <h3>Google Maps tidak tampil</h3>
+            <ul>
+                <li>Pastikan API Key valid</li>
+                <li>Aktifkan <strong>Maps SDK for Android</strong> di Google Cloud Console</li>
+                <li>Cek billing account</li>
+                <li>Alternatif: Gunakan Leaflet.js (gratis)</li>
+            </ul>
+            
+            <h3>GPS tidak akurat</h3>
+            <ul>
+                <li>Pastikan lokasi HP aktif</li>
+                <li>Test di luar ruangan</li>
+                <li>Gunakan <code>enableHighAccuracy: true</code></li>
+            </ul>
+            
+            <h3>Kamera tidak berfungsi</h3>
+            <ul>
+                <li>Berikan izin kamera saat diminta</li>
+                <li>Test di device fisik (tidak berfungsi di emulator)</li>
+                <li>Cek permission di AndroidManifest.xml</li>
+            </ul>
+            
+            <h3>Barcode tidak terdeteksi</h3>
+            <ul>
+                <li>Pastikan pencahayaan cukup</li>
+                <li>Arahkan kamera tepat ke barcode</li>
+                <li>Google ML Kit mendukung berbagai format barcode</li>
+            </ul>
+        </div>
+
+        <!-- Struktur Project -->
+        <div class="card">
+            <h2>📁 Struktur Project</h2>
+            <pre><code>geo-patrol/
+├── src/
+│   ├── app/
+│   │   ├── home/           # Halaman Patroli
+│   │   ├── laporan/        # Halaman Laporan
+│   │   ├── login/          # Halaman Login
+│   │   ├── app.component.ts
+│   │   ├── app.module.ts
+│   │   └── app-routing.module.ts
+│   ├── environments/
+│   ├── assets/
+│   ├── index.html
+│   ├── main.ts
+│   └── global.scss
+├── android/               # Platform Android
+├── capacitor.config.ts
+├── package.json
+└── README.md</code></pre>
+        </div>
+
+        <!-- Teknologi -->
+        <div class="card">
+            <h2>🛠️ Teknologi yang Digunakan</h2>
+            <ul class="feature-list">
+                <li><strong>Ionic 7</strong> - Framework mobile</li>
+                <li><strong>Angular 17</strong> - Frontend framework</li>
+                <li><strong>Capacitor 5</strong> - Native bridge</li>
+                <li><strong>TypeScript</strong> - Typed JavaScript</li>
+                <li><strong>SCSS</strong> - Styling</li>
+            </ul>
+            
+            <h3>Plugins Capacitor:</h3>
+            <ul class="feature-list">
+                <li><code>@capacitor/camera</code> - Akses kamera</li>
+                <li><code>@capacitor/geolocation</code> - GPS tracking</li>
+                <li><code>@capacitor/google-maps</code> - Google Maps SDK</li>
+                <li><code>@capacitor-mlkit/barcode-scanning</code> - Barcode scanner</li>
+                <li><code>@capacitor/preferences</code> - Penyimpanan lokal</li>
+            </ul>
+        </div>
+
+        <!-- Screenshots -->
+        <div class="card">
+            <h2>📱 Screenshots</h2>
+            <div class="screenshot-placeholder">
+                <p>Login Screen</p>
+                <p><small>Halaman autentikasi pengguna</small></p>
+            </div>
+            <div class="screenshot-placeholder">
+                <p>Patroli Screen</p>
+                <p><small>Google Maps dengan satellite view dan validasi jarak</small></p>
+            </div>
+            <div class="screenshot-placeholder">
+                <p>Laporan Screen</p>
+                <p><small>Form pelaporan dengan geo-tagging dan foto</small></p>
+            </div>
+        </div>
+
+        <!-- Kesimpulan -->
+        <div class="card">
+            <h2>✅ Kesimpulan</h2>
+            <p>Aplikasi GeoPatrol AI telah berhasil mengimplementasikan:</p>
+            <ul class="feature-list">
+                <li>Kontrol kamera dengan runtime permissions</li>
+                <li>Location-based services dengan GPS</li>
+                <li>Google Maps SDK dengan satellite view</li>
+                <li>Google ML Kit untuk barcode scanning</li>
+                <li>Validasi jarak 100 meter dari target</li>
+                <li>Sistem pelaporan dengan geo-tagging</li>
+            </ul>
+            
+            <div class="success">
+                <strong>✓ Tugas Selesai!</strong><br>
+                Semua fitur wajib telah diimplementasikan sesuai dengan spesifikasi tugas.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>GeoPatrol AI</strong> - Pemrograman Bergerak (Ionic)</p>
+        <p>Rosidin, S.Kom., M.Kom.</p>
+        <p>&copy; 2024</p>
+    </footer>
+</body>
+</html>

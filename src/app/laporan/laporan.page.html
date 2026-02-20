@@ -1,0 +1,218 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="document-text-outline" slot="start"></ion-icon>
+      Laporan Pengiriman
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Form Section -->
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>Form Pelaporan</ion-card-title>
+      <ion-card-subtitle>Catat pengiriman paket dengan bukti lokasi</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="laporanForm">
+        <!-- Nama Kurir -->
+        <ion-item class="input-item">
+          <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+          <ion-label position="stacked">Nama Kurir *</ion-label>
+          <ion-input 
+            formControlName="namaKurir" 
+            placeholder="Masukkan nama kurir"
+            type="text">
+          </ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="laporanForm.get('namaKurir')?.invalid && laporanForm.get('namaKurir')?.touched">
+          <small>Nama kurir wajib diisi</small>
+        </ion-text>
+
+        <!-- No Resi -->
+        <ion-item class="input-item">
+          <ion-icon name="barcode-outline" slot="start" color="primary"></ion-icon>
+          <ion-label position="stacked">Nomor Resi *</ion-label>
+          <ion-input 
+            formControlName="noResi" 
+            placeholder="Masukkan nomor resi"
+            type="text">
+          </ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="laporanForm.get('noResi')?.invalid && laporanForm.get('noResi')?.touched">
+          <small>Nomor resi wajib diisi</small>
+        </ion-text>
+
+        <!-- Status -->
+        <ion-item class="input-item">
+          <ion-icon name="flag-outline" slot="start" color="primary"></ion-icon>
+          <ion-label position="stacked">Status Pengiriman *</ion-label>
+          <ion-select formControlName="status" interface="action-sheet">
+            <ion-select-option value="Terkirim">Terkirim</ion-select-option>
+            <ion-select-option value="Diterima">Diterima</ion-select-option>
+            <ion-select-option value="Gagal">Gagal</ion-select-option>
+            <ion-select-option value="Pending">Pending</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Location Section -->
+        <div class="section-divider">
+          <ion-text color="medium">
+            <small>LOKASI PENGIRIMAN</small>
+          </ion-text>
+        </div>
+
+        <!-- Get Location Button -->
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          color="secondary"
+          (click)="getLocation()"
+          [disabled]="isGettingLocation"
+          class="action-button">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          {{ isGettingLocation ? 'Mengambil Lokasi...' : 'Ambil Lokasi GPS' }}
+        </ion-button>
+
+        <!-- Coordinates Display -->
+        <div class="coordinates-display" *ngIf="latitude !== 0 && longitude !== 0">
+          <ion-chip color="success">
+            <ion-icon name="navigate-circle"></ion-icon>
+            <ion-label>{{ latitude | number:'1.6-6' }}, {{ longitude | number:'1.6-6' }}</ion-label>
+          </ion-chip>
+        </div>
+
+        <!-- Alamat -->
+        <ion-item class="input-item">
+          <ion-icon name="home-outline" slot="start" color="primary"></ion-icon>
+          <ion-label position="stacked">Alamat Pengiriman *</ion-label>
+          <ion-textarea 
+            formControlName="alamat" 
+            placeholder="Alamat akan terisi otomatis dari GPS"
+            rows="3">
+          </ion-textarea>
+        </ion-item>
+
+        <!-- Photo Section -->
+        <div class="section-divider">
+          <ion-text color="medium">
+            <small>BUKTI FOTO</small>
+          </ion-text>
+        </div>
+
+        <!-- Take Photo Button -->
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          color="tertiary"
+          (click)="takePhoto()"
+          [disabled]="isTakingPhoto"
+          class="action-button">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          {{ isTakingPhoto ? 'Membuka Kamera...' : 'Ambil Foto Paket' }}
+        </ion-button>
+
+        <!-- Photo Preview -->
+        <div class="photo-preview" *ngIf="capturedImage">
+          <img [src]="capturedImage" alt="Foto Paket" />
+          <ion-chip color="success" class="photo-badge">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <ion-label>Foto Tersimpan</ion-label>
+          </ion-chip>
+        </div>
+
+        <!-- Catatan -->
+        <ion-item class="input-item">
+          <ion-icon name="create-outline" slot="start" color="primary"></ion-icon>
+          <ion-label position="stacked">Catatan (Opsional)</ion-label>
+          <ion-textarea 
+            formControlName="catatan" 
+            placeholder="Tambahkan catatan jika diperlukan"
+            rows="2">
+          </ion-textarea>
+        </ion-item>
+
+        <!-- Submit Button -->
+        <ion-button 
+          expand="block" 
+          color="primary"
+          (click)="submitLaporan()"
+          [disabled]="laporanForm.invalid || latitude === 0 || !capturedImage"
+          class="submit-button">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Simpan Laporan
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- History Section -->
+  <ion-card class="history-card" *ngIf="laporanList.length > 0">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="time-outline" color="primary"></ion-icon>
+        Riwayat Laporan ({{ laporanList.length }})
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item-sliding *ngFor="let laporan of laporanList" class="history-item">
+          <ion-item (click)="viewDetail(laporan)">
+            <ion-thumbnail slot="start">
+              <img [src]="laporan.fotoPaket" alt="Foto" />
+            </ion-thumbnail>
+            <ion-label>
+              <h3>{{ laporan.noResi }}</h3>
+              <p>{{ laporan.namaKurir }}</p>
+              <p class="timestamp">{{ formatDate(laporan.timestamp) }}</p>
+            </ion-label>
+            <ion-badge [color]="laporan.status === 'Terkirim' ? 'success' : 'warning'" slot="end">
+              {{ laporan.status }}
+            </ion-badge>
+          </ion-item>
+          
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="deleteLaporan(laporan.id)">
+              <ion-icon name="trash"></ion-icon>
+              Hapus
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="laporanList.length === 0">
+    <ion-icon name="document-text-outline" color="medium"></ion-icon>
+    <h3>Belum Ada Laporan</h3>
+    <p>Isi form di atas untuk mencatat pengiriman pertama Anda</p>
+  </div>
+
+  <!-- Spacer -->
+  <div class="spacer"></div>
+</ion-content>
+
+<!-- Footer -->
+<ion-footer>
+  <ion-toolbar>
+    <ion-tabs>
+      <ion-tab-bar slot="bottom">
+        <ion-tab-button tab="home" routerLink="/home">
+          <ion-icon name="map"></ion-icon>
+          <ion-label>Patroli</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="laporan" selected>
+          <ion-icon name="document-text"></ion-icon>
+          <ion-label>Laporan</ion-label>
+        </ion-tab-button>
+      </ion-tab-bar>
+    </ion-tabs>
+  </ion-toolbar>
+</ion-footer>
